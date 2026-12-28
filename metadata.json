@@ -1,0 +1,6 @@
+{
+  "name": "VS The Psychos: The Fighting Game",
+  "description": "Phase 1 playable 2D fighting game beta featuring Loid and Sotaku across 1v1, Tag 2v2, and Training Mode.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

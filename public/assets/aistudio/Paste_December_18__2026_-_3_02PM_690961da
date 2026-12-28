@@ -1,0 +1,857 @@
+# MASTER PROMPT — FULL PAPYRUS CHARACTER INTEGRATION
+
+## VS The Psychos: The Fighting Game
+
+Implement the complete playable character **Papyrus — The Great Papyrus!** into the EXISTING VS The Psychos: The Fighting Game project.
+
+This is an additive character integration task, NOT a rebuild.
+
+Integrate Papyrus using the project's existing architecture, character framework, combat systems, animation pipeline, UI, input handling, and gameplay logic.
+
+---
+
+# 1. CRITICAL PROJECT PRESERVATION RULES
+
+- Do NOT rebuild, restart, replace, or rewrite the entire game.
+- Do NOT delete, damage, regress, or redesign existing characters, skins, movesets, systems, menus, animations, assets, stages, or gameplay.
+- Preserve the existing project architecture and framework.
+- Integrate Papyrus into the existing character framework and combat systems.
+- Reuse existing systems whenever appropriate.
+- Do not create placeholder characters or static-image substitutes for actual combat animations.
+- Do not silently modify the combat mechanics of existing fighters.
+- Do not introduce new game modes or stages.
+- Do not generate new music. Existing OST files are already supplied separately.
+- All character skins are visual-only and must share the same stats, hitboxes, frame data, and moveset.
+- Ensure Papyrus is fully playable in 1v1 and Tag 2v2 against CPU and Local Player.
+- Ensure his CPU AI can use his complete moveset appropriately.
+- Preserve the current character roster and all existing character selection behavior.
+- Keep the existing Training Stage as the only stage.
+- Versus Mode and Training Mode must continue to use the existing stage and gameplay flow.
+
+This is an extension of the existing game. Keep the project intact.
+
+# 2. CHARACTER PROFILE
+
+## PAPYRUS — THE GREAT PAPYRUS!
+
+**Origin:** Undertale
+
+**Affiliation:** The Psychos
+
+**Character Archetype:** Bone Control Fighter
+
+**Combat Style:** Zoning / Traps / Mid-Range Pressure
+
+**Difficulty:** Medium
+
+**Primary Range:** Mid-Range
+
+**Power Source:** Bone Magic
+
+### Personality
+
+Papyrus is:
+
+- Dramatic and theatrical.
+- Extremely confident in his abilities.
+- Ambitious and determined.
+- Proud of his fighting style.
+- Comedic, enthusiastic, and expressive.
+- Kind-hearted beneath his exaggerated personality.
+- A showman who wants his opponent to appreciate the greatness of Papyrus.
+
+His combat animations, intros, victory poses, and dialogue must reflect his recognizable personality.
+
+He must not be portrayed as evil, cruel, or genuinely sadistic.
+
+His signature personality and vocal expression should be reflected in his animations and dialogue.
+
+# 3. CHARACTER SKINS
+
+Implement the following three skins:
+
+1. DEFAULT
+2. SANS
+3. UNDERFELL
+
+### Skin Rules
+
+- Each skin must have its own appropriate visual design.
+- Skin selection must display the correct model and visual appearance.
+- Skins must not change gameplay balance.
+- All skins share the same moveset, stats, hitboxes, combat mechanics, and animation timing.
+- Existing skin exclusivity rules must apply: opposing players cannot select the same skin for the same character.
+- The three skins must work correctly in Character Select, combat, intros, victory animations, and Tag Mode.
+- All three skins must support Papyrus's standard and special animations.
+- The EXE transformation must preserve the selected skin's identity while applying the approved transformation effects.
+
+# 4. NORMAL ATTACKS AND COMBOS
+
+Papyrus must follow the established universal combat rules.
+
+## Normal Attacks — 10-Hit Combo
+
+Create a complete 10-hit Normal Attack combo featuring:
+
+1. Quick skeletal-hand strike.
+2. Fast close-range punch.
+3. Short bone strike.
+4. Second close-range attack.
+5. Horizontal skeletal strike.
+6. Quick summoned bone attack.
+7. Stronger physical strike.
+8. Rapid bone attack.
+9. Short forward strike.
+10. Final powerful oversized bone strike that launches the opponent.
+
+The combo must be a complete 10-hit sequence, not a collection of unrelated single-hit attacks.
+
+## Heavy Attacks — 10-Hit Combo
+
+Create a separate 10-hit Heavy Attack combo called **Bone Devastation**.
+
+The sequence should feature:
+
+1. Heavy skeletal strike.
+2. Large summoned bone attack.
+3. Powerful horizontal bone swing.
+4. Heavy close-range strike.
+5. Oversized bone attack.
+6. Strong skeletal attack.
+7. Large bone impact.
+8. Heavy forward strike.
+9. Charged bone attack.
+10. Final gigantic bone strike with a powerful impact and knockback effect.
+
+The Heavy Combo must be independent of the Normal Combo.
+
+Do not split the Heavy Combo into unrelated individual attacks outside the established 10-hit combo system.
+
+## Air Combo — 5 Hits
+
+Create a complete five-hit aerial combo:
+
+1. Fast skeletal strike.
+2. Small summoned bone attack.
+3. Aerial physical strike.
+4. Rapid bone attack.
+5. Final downward attack that knocks the opponent toward the ground.
+
+The Air Combo must follow the existing five-hit aerial combo rules.
+
+## Combo Finisher
+
+A large bone erupts from the ground and launches the opponent upward.
+
+Integrate the finisher into the existing combo system, hit detection, hit reactions, animation transitions, and combo counter.
+
+# 5. PROJECTILE
+
+## Bone Toss
+
+Papyrus throws a white bone horizontally toward the opponent.
+
+### Properties
+
+- Medium projectile speed.
+- Medium range.
+- Straight horizontal trajectory.
+- Appropriate projectile collision and hit reactions.
+- No stun, ability disabling, debuffs, or movement restrictions beyond normal hit reactions.
+
+Implement projectile visuals, animation, hitbox, and destruction effects using the established projectile framework.
+
+# 6. NORMAL SPECIAL MOVES
+
+Each Special Move costs **2 Energy Levels**.
+
+Preserve the existing Special Move input system.
+
+Papyrus must have five Normal Specials.
+
+## Special — Bone Barrage
+
+Papyrus summons a sequence of small and medium bones that travel toward the opponent at different heights.
+
+Purpose:
+
+- Mid-range pressure.
+- Zoning.
+- Forcing defensive decisions.
+
+The attack must have proper startup, active frames, recovery, hitboxes, animations, VFX, and Energy Meter integration.
+
+## Forward + Special — Great Bone Charge
+
+Papyrus rushes forward while wielding a large summoned bone and performs a powerful attack.
+
+Purpose:
+
+- Gap closing.
+- Punishing opponents.
+- Converting into combos when appropriate.
+
+Preserve the existing forward Special input.
+
+## Back + Special — Bone Trap
+
+Papyrus summons a bone trap in front of himself.
+
+Purpose:
+
+- Area control.
+- Restricting opponent movement through normal attack pressure.
+- Creating pressure and tactical positioning.
+
+The trap must not stun-lock the opponent or disable their abilities.
+
+Preserve the existing back Special input.
+
+## Down + Special — Bone Eruption
+
+Bones erupt from the ground in a close-range area around Papyrus.
+
+Purpose:
+
+- Close-range defense.
+- Punishing opponents who approach carelessly.
+- Ground control.
+
+Preserve the existing down Special input.
+
+## Up + Special — Bone Launcher
+
+Papyrus summons a large bone that launches him upward while striking opponents in its path.
+
+Purpose:
+
+- Anti-air defense.
+- Vertical mobility.
+- Punishing aerial approaches.
+
+Preserve the existing up Special input.
+
+All Normal Specials must have proper startup, active frames, recovery, hitboxes, animations, VFX, and Energy Meter integration.
+
+# 7. NORMAL SUPERS
+
+Each Normal Super costs **1 Energy Level**.
+
+## Super 1 — BONETROUSLE!
+
+Papyrus performs a theatrical attack sequence by summoning multiple bones of different sizes.
+
+The bones attack in successive patterns, culminating in a large bone strike.
+
+The animation should be energetic, exaggerated, and unmistakably Papyrus.
+
+## Super 2 — ROYAL GUARD TRAINING!
+
+Papyrus launches a sequence of bone attacks, then personally joins the attack with close-range strikes.
+
+The move concludes with a massive bone strike that knocks the opponent away.
+
+Ensure both Supers are properly integrated into the existing Super system.
+
+# 8. NORMAL ULTIMATE
+
+## The Great Papyrus's Special Attack!
+
+**Cost: 3 Energy Levels**
+
+Create a cinematic Ultimate attack.
+
+### Sequence
+
+1. Papyrus performs a dramatic heroic pose.
+2. He summons a massive collection of bones.
+3. Bone formations attack the opponent from multiple directions.
+4. The opponent becomes surrounded by a large bone formation.
+5. Oversized bones strike in a final sequence.
+6. A massive finishing bone crashes into the opponent.
+7. The attack concludes with a powerful impact effect and Papyrus posing triumphantly.
+
+The Ultimate must have proper cinematic presentation, damage, hit confirmation, camera behavior, animation transitions, and recovery.
+
+The cinematic must not break the match state or interfere with the existing round system.
+
+# 9. EXE AWAKENING
+
+## GREAT PAPYRUS UNLEASHED
+
+Papyrus has a manual transformation using the existing Transformation system.
+
+### Rules
+
+- Transformation is manually activated.
+- Duration: 10 seconds.
+- Use the existing Transformation Gauge and transformation rules.
+- Do not introduce a new transformation meter.
+- Do not alter the transformation rules of other characters.
+- Preserve the existing Energy Meter and Guard Gauge systems.
+- EXE Specials are available only during this transformation.
+
+### Visual Transformation
+
+During Great Papyrus Unleashed:
+
+- Papyrus gains a powerful blue-and-white magical aura.
+- His summoned bones become visually larger and more intense.
+- Bone attacks gain enhanced visual effects.
+- His pose and expression become more heroic and dramatic.
+- His attacks display stronger magical energy.
+- His character identity and selected skin remain recognizable.
+
+The transformation must remain visually distinct while preserving Papyrus's identity.
+
+# 10. EXE SPECIAL MOVES
+
+Implement the five approved EXE Specials as enhanced versions of Papyrus's existing Normal Specials.
+
+Each EXE Special costs **2 Energy Levels**.
+
+EXE Specials are available ONLY during Great Papyrus Unleashed.
+
+Do not create additional Special input slots.
+
+Preserve the original input mapping of each Normal Special.
+
+All EXE Specials must have enhanced animation, hit effects, magical VFX, and appropriate sound integration using existing project assets and systems.
+
+## EXE Special 1 — BONESTORM
+
+**Enhanced Version of Bone Barrage**
+
+Papyrus summons a massive magical bone storm.
+
+### Animation and Attack Sequence
+
+1. Papyrus raises his arms theatrically.
+2. Multiple small and medium bones appear around him.
+3. The bones travel toward the opponent in successive patterns.
+4. Bones attack at multiple heights.
+5. The sequence culminates in a wave of gigantic blue-and-white magical bones.
+
+### Combat Properties
+
+- Enhanced Mid-Range Pressure.
+- Stronger Zoning.
+- Multiple successive projectile attacks.
+- A powerful final bone wave.
+- Increased visual scale and impact.
+
+Preserve the original Bone Barrage input and attack role.
+
+Do not introduce Stun Lock, ability disabling, or control interference.
+
+## EXE Special 2 — GREAT PAPYRUS RUSH!
+
+**Enhanced Version of Great Bone Charge**
+
+Papyrus performs an explosive forward rush while wielding a gigantic magical bone.
+
+### Animation and Attack Sequence
+
+1. Papyrus charges his bone with blue-and-white EXE energy.
+2. He performs a rapid forward dash.
+3. The bone creates a magical trail behind him.
+4. He delivers a massive bone strike.
+5. The impact generates a powerful magical explosion and knockback.
+
+### Combat Properties
+
+- Enhanced Gap Closer.
+- Stronger Forward Pressure.
+- Powerful Finisher.
+- Enhanced Impact and VFX.
+
+Preserve the original forward Special input and combat role.
+
+## EXE Special 3 — ROYAL BONE PRISON
+
+**Enhanced Version of Bone Trap**
+
+Papyrus summons a massive formation of magical bones in front of him.
+
+### Animation and Attack Sequence
+
+1. Papyrus performs a dramatic summoning gesture.
+2. Giant blue-and-white bones emerge around the target area.
+3. The bones form an intersecting magical structure.
+4. The structure closes in with a powerful impact.
+5. The formation concludes with a magical energy burst.
+
+### Combat Properties
+
+- Enhanced Area Control.
+- Stronger Mid-Range Pressure.
+- Tactical positioning.
+- Powerful visual impact.
+
+The Bone Prison must not create permanent immobilization, Stun Lock, or ability disabling.
+
+Preserve the original Bone Trap input and gameplay role.
+
+## EXE Special 4 — BONE APOCALYPSE
+
+**Enhanced Version of Bone Eruption**
+
+Papyrus performs a powerful ground attack that unleashes a gigantic bone eruption around him.
+
+### Animation and Attack Sequence
+
+1. Papyrus raises his arms and prepares a dramatic magical attack.
+2. He strikes the ground.
+3. Gigantic bones erupt around him in a wide circular formation.
+4. Blue-and-white EXE energy spreads through the eruption.
+5. A final massive bone attack erupts with a powerful impact.
+
+### Combat Properties
+
+- Enhanced Close-Range Punisher.
+- Stronger Area Attack.
+- Ground Control.
+- Powerful knockback and impact effects.
+
+Preserve the original Bone Eruption input and attack role.
+
+## EXE Special 5 — ROYAL ASCENSION
+
+**Enhanced Version of Bone Launcher**
+
+Papyrus summons a gigantic magical bone that launches him upward while attacking opponents in its path.
+
+### Animation and Attack Sequence
+
+1. Papyrus summons a massive blue-and-white magical bone.
+2. The bone launches upward with Papyrus.
+3. The attack strikes opponents along its path.
+4. Papyrus performs an enhanced aerial bone strike.
+5. A powerful final bone attack concludes the sequence.
+
+### Combat Properties
+
+- Enhanced Anti-Air.
+- Stronger Launcher.
+- Vertical Mobility.
+- A powerful aerial Finisher.
+
+Preserve the original Bone Launcher input and attack role.
+
+# 11. EXE ULTIMATE
+
+## NYEH HEH HEH! THE UNSTOPPABLE PAPYRUS!
+
+**Cost: 3 Energy Levels**
+
+**Availability: Great Papyrus Unleashed only**
+
+Sequence:
+
+1. Papyrus declares his ultimate greatness with a dramatic pose.
+2. A massive network of magical bones appears around the opponent.
+3. Bone formations attack from multiple directions.
+4. Huge bones surround the opponent.
+5. Papyrus summons a gigantic final bone.
+6. The gigantic bone crashes into the opponent.
+7. A powerful blue-and-white magical explosion concludes the attack.
+8. Papyrus finishes with a triumphant pose.
+
+The EXE Ultimate must use the existing Ultimate cinematic framework.
+
+It must not be available outside the transformation state.
+
+Do not alter the existing EXE Ultimate cost, cinematic system, match state, or Energy Meter rules.
+
+# 12. GREAT SHIELD
+
+## GREAT SHIELD
+
+Papyrus receives a defensive ability named Great Shield.
+
+### Activation
+
+**Input: Down + Block**
+
+### Rules
+
+- Requires the Guard Gauge to be completely full.
+- Consumes the entire Guard Gauge upon activation.
+- Duration: 5 seconds.
+- Papyrus is protected from attacks while the shield is active.
+- Papyrus can still perform attacks while protected.
+- Guard Gauge does not regenerate while the shield is active.
+- The shield ends after its duration expires.
+- It must follow the same established defensive ability framework as the other character-specific Shields.
+
+### Tag Guard
+
+When used to protect his Tag teammate:
+
+- Papyrus activates Great Shield to protect his teammate.
+- The teammate is protected during the Tag Guard sequence.
+- The shield ends immediately when the protection animation ends or Papyrus leaves the protection sequence.
+- The Tag Guard version must not retain the full five-second shield after the protection sequence ends.
+
+Do not create infinite defense, infinite Gauge regeneration, or an unintended permanent invulnerability state.
+
+# 13. TAG SYSTEM
+
+Papyrus must fully support the existing Tag 2v2 mechanics.
+
+## Tag Assist — 1 Energy Level
+
+Papyrus summons a sequence of bones that attack the opponent and help extend the active fighter's combo.
+
+## Tag Entry
+
+Papyrus enters the arena with a theatrical bone-summoning animation.
+
+The Entry must not automatically attack the opponent.
+
+## Tag Guard — 2 Energy Levels
+
+Papyrus uses Great Shield to protect his teammate during the established Tag Guard sequence.
+
+## Tag Combo — 3 Energy Levels
+
+Papyrus performs a coordinated bone-based attack sequence with his teammate.
+
+The sequence ends with a large bone strike and a powerful knockback effect.
+
+Preserve the existing Tag input, switching, assist, guard, combo, and meter rules.
+
+# 14. INTRO ANIMATIONS
+
+Create four complete character intro animations for Papyrus, one for each of the following situations:
+
+- Standard Intro.
+- Versus Loid.
+- Versus Sotaku.
+- Versus Betty Noire.
+
+All intros must be fully animated and compatible with all three skins.
+
+Intros must play before the match timer begins and must not interfere with the match start, controls, or combat state.
+
+## Standard Intro — The Great Papyrus!
+
+Papyrus enters with a dramatic pose and declares his greatness.
+
+He proudly presents himself to the opponent, performs a theatrical gesture, and enters his fighting stance.
+
+The animation should reflect his exaggerated confidence, enthusiasm, and heroic personality.
+
+## Special Intro — Papyrus vs Loid
+
+Papyrus and Loid are both members of The Psychos.
+
+Their interaction must reflect Papyrus's enthusiasm and Loid's serious, cold personality.
+
+### Dialogue
+
+Papyrus:
+
+"NYEH HEH HEH! THE GREAT PAPYRUS IS READY!"
+
+Loid:
+
+"Try not to make too much noise."
+
+Papyrus:
+
+"NOISE IS THE SOUND OF GREATNESS!"
+
+Loid:
+
+"Just start the fight."
+
+### Animation Sequence
+
+1. Papyrus enters with an enthusiastic heroic pose.
+2. He proudly gestures toward himself.
+3. Loid enters calmly and looks at Papyrus.
+4. Papyrus performs a short bone-summoning flourish.
+5. Loid remains composed.
+6. Papyrus responds with an exaggerated fighting stance.
+7. Both characters enter their combat stances.
+
+## Special Intro — Papyrus vs Sotaku
+
+Papyrus and Sotaku are both members of The Psychos.
+
+Their interaction must reflect Papyrus's dramatic enthusiasm and Sotaku's disciplined but playful personality.
+
+### Dialogue
+
+Papyrus:
+
+"NYEH HEH HEH! WITNESS THE GREAT PAPYRUS!"
+
+Sotaku:
+
+"You're certainly enthusiastic."
+
+Papyrus:
+
+"ENTHUSIASM IS A REQUIREMENT FOR GREATNESS!"
+
+Sotaku:
+
+"Then let's see that greatness in action."
+
+Papyrus:
+
+"PREPARE YOURSELF!"
+
+### Animation Sequence
+
+1. Papyrus enters with a dramatic pose.
+2. He proudly announces his greatness.
+3. Sotaku enters with her sword and gives him a confident look.
+4. Papyrus performs a bone-summoning flourish.
+5. Sotaku prepares her sword.
+6. Papyrus responds with an exaggerated heroic stance.
+7. Both characters enter their combat stances.
+
+## Special Intro — Papyrus vs Betty Noire
+
+Papyrus and Betty Noire are both members of The Psychos.
+
+Their interaction must portray Papyrus as enthusiastic and confident while Betty maintains her intimidating and mischievous personality.
+
+They are fellow Psychos, not enemies who hate each other.
+
+### Dialogue
+
+Papyrus:
+
+"NYEH HEH HEH! THE GREAT PAPYRUS SHALL DEFEAT YOU!"
+
+Betty:
+
+"Oh? That's adorable."
+
+Papyrus:
+
+"ADORABLE? I AM A FORMIDABLE WARRIOR!"
+
+Betty:
+
+"Let's see how formidable you really are."
+
+Papyrus:
+
+"PREPARE TO BE AMAZED!"
+
+### Animation Sequence
+
+1. Papyrus enters with a dramatic heroic pose.
+2. He proudly gestures toward himself.
+3. Betty enters with a confident, mischievous expression.
+4. Papyrus summons a bone and performs a short flourish.
+5. Betty casually prepares her weapon.
+6. Papyrus responds with an exaggerated fighting stance.
+7. Both characters enter their combat stances.
+
+## Special Intro Rules
+
+- All Special Intros must trigger whenever Papyrus faces the relevant character.
+- They must work in 1v1 and Tag 2v2.
+- They must work against CPU and Local Player.
+- They must work regardless of which side or player slot Papyrus occupies.
+- Animation and dialogue must remain identical regardless of Player 1, Player 2, CPU, or screen position.
+- Do not create reversed versions or alternate dialogue based on player side.
+- Do not change the established character selection flow.
+- Do not interfere with match initialization or the round timer.
+- Preserve existing Special Intros between other characters.
+
+# 15. WIN ANIMATIONS
+
+Create three distinct Papyrus victory animations.
+
+Choose one randomly when Papyrus wins the match.
+
+## Win Animation 1 — The Great Victory!
+
+Papyrus raises his arms triumphantly, laughs in his signature style, and declares his greatness.
+
+He finishes in a proud heroic pose.
+
+## Win Animation 2 — Royal Guard Material!
+
+Papyrus performs a disciplined combat pose, summons a bone, and demonstrates a short flourish.
+
+He proudly celebrates his victory as though he has successfully impressed the Royal Guard.
+
+## Win Animation 3 — NYEH HEH HEH HEH!
+
+Papyrus performs an exaggerated victory routine with a summoned bone, dramatically poses, and celebrates with an enthusiastic laugh.
+
+### Win Animation Rules
+
+- All three animations must be distinct.
+- Choose one randomly after Papyrus wins the match.
+- All three animations must support Default, Sans, and SwapFell skins.
+- Preserve the existing victory animation system.
+- Victory animations must not trigger prematurely between individual rounds.
+- They must play only after the match winner is determined.
+- Preserve the existing first-to-three-rounds victory system.
+
+# 16. GAMEPLAY INTEGRATION
+
+Papyrus must be fully integrated into:
+
+- Character Select.
+- Skin Select.
+- 1v1 Versus.
+- Tag 2v2.
+- Vs CPU.
+- Vs Local Player.
+- Training Mode.
+- Normal Attacks.
+- 10-Hit Normal Combo.
+- 10-Hit Heavy Combo.
+- 5-Hit Air Combo.
+- Bone Toss Projectile.
+- Special Move System.
+- EXE Special Move System.
+- Super System.
+- Ultimate System.
+- Transformation System.
+- Guard Gauge.
+- Great Shield.
+- Tag Assist.
+- Tag Entry.
+- Tag Guard.
+- Tag Combo.
+- Intro Animations.
+- Special Intros.
+- Victory Animations.
+- Character AI.
+- Existing Controls and Remapping.
+- Existing UI and Energy Meter display.
+
+Do not add an Arcade Mode or Stage Select.
+
+The existing Training Stage must remain the only stage in this prototype.
+
+# 17. TRAINING MODE INTEGRATION
+
+Ensure Papyrus is fully testable in Training Mode.
+
+Training Mode must support:
+
+- Normal Attacks.
+- Heavy Attacks.
+- Normal Combo.
+- Heavy Combo.
+- Air Combo.
+- Bone Toss.
+- All five Normal Specials.
+- Both Normal Supers.
+- Normal Ultimate.
+- Manual Transformation.
+- All five EXE Specials.
+- EXE Ultimate.
+- Great Shield.
+- Tag Switch.
+- Tag Assist.
+- Tag Guard.
+- Tag Combo.
+
+Use the existing Training Mode systems.
+
+Do not create a separate Training Mode or redesign the existing one.
+
+# 18. CHARACTER AI
+
+Papyrus must be playable against the existing CPU AI system.
+
+The AI should use his combat identity appropriately.
+
+### AI Behavior
+
+- Maintain appropriate Mid-Range spacing.
+- Use Bone Toss for projectile pressure.
+- Use Bone Barrage for zoning.
+- Use Great Bone Charge when approaching or punishing opponents.
+- Use Bone Trap for area control.
+- Use Bone Eruption against close-range approaches.
+- Use Bone Launcher against aerial opponents.
+- Use Normal Supers and Ultimates when appropriate.
+- Activate Great Papyrus Unleashed when strategically useful.
+- Use EXE Specials only while transformed.
+- Use Great Shield only when the Guard Gauge is full and the situation warrants it.
+- Use Tag Assist, Guard, and Combo according to existing Tag AI logic.
+
+Do not make Papyrus's AI unfair, invulnerable, or capable of bypassing Energy costs.
+
+# 19. TESTING AND VALIDATION
+
+After implementation, validate the following:
+
+1. Papyrus appears correctly in Character Select.
+2. All three skins are selectable and render correctly.
+3. Each skin uses the same gameplay properties.
+4. Normal Attacks and combos function correctly.
+5. Normal Combo contains exactly 10 hits.
+6. Heavy Combo contains exactly 10 hits.
+7. Air Combo contains exactly 5 hits.
+8. Bone Toss projectile behaves correctly.
+9. All five Normal Specials execute with correct inputs and costs.
+10. Both Normal Supers execute correctly.
+11. Normal Ultimate executes at 3 Energy Levels.
+12. EXE Awakening activates manually and lasts 10 seconds.
+13. All five EXE Specials function correctly.
+14. EXE Specials cost exactly 2 Energy Levels each.
+15. EXE Specials are unavailable outside the transformation.
+16. EXE Ultimate is available only during transformation.
+17. Great Shield requires full Guard Gauge and consumes it.
+18. Great Shield duration and protection rules are correct.
+19. Great Shield works correctly during Tag Guard.
+20. Tag Assist, Entry, Guard, and Combo all function correctly.
+21. Standard Intro plays correctly.
+22. All three Special Intros trigger correctly.
+23. Special Intro dialogue and sequence remain identical regardless of player side.
+24. All three Win Animations play correctly.
+25. Papyrus works correctly in 1v1 and Tag 2v2.
+26. Papyrus AI can use his attacks and defensive mechanics.
+27. Training Mode supports Papyrus and his full moveset.
+28. Existing characters and features remain fully functional.
+29. No Energy Meter overflow or negative Energy values occur.
+30. No animation locks, crashes, broken character states, or infinite loops occur.
+
+Fix any integration issues caused by Papyrus without changing unrelated gameplay systems.
+
+# 20. FINAL IMPLEMENTATION REQUIREMENT
+
+Deliver a fully playable and properly integrated Papyrus character with:
+
+- 3 Skins: Default, Sans, SwapFell.
+- Complete Normal Attacks.
+- 10-Hit Normal Combo.
+- 10-Hit Heavy Combo.
+- 5-Hit Air Combo.
+- Bone Toss Projectile.
+- 5 Normal Specials.
+- 5 EXE Specials.
+- 2 Normal Supers.
+- Normal Ultimate.
+- Great Papyrus Unleashed Transformation.
+- EXE Ultimate.
+- Great Shield.
+- Complete Tag System Integration.
+- 1 Standard Intro.
+- 3 Special Intros.
+- 3 Win Animations.
+- Full CPU and Local Player support.
+- Full Training Mode support.
+
+Preserve the existing game and all previously implemented characters.
+
+Do not claim that a feature is complete unless it has actually been implemented and validated.
+
+Integrate Papyrus into the existing project and report which features were implemented, which were tested, and which still require attention.
+
+The final result must be a fully playable Papyrus character that preserves the existing project and its approved gameplay systems.
