@@ -13,6 +13,7 @@ import { TrainingSetup } from './components/TrainingSetup';
 import { VersusScreen } from './components/VersusScreen';
 import { VersusSetup } from './components/VersusSetup';
 import { WatchSetup } from './components/WatchSetup';
+import { OfflineIndicator } from './components/OfflineIndicator';
 import { MatchConfig, PlayerCount, ScreenId } from './types/game';
 
 export default function App() {
@@ -156,6 +157,8 @@ export default function App() {
           onExitToMainMenu={() => setScreen('main_menu')}
         />
       )}
+
+      <OfflineIndicator />
     </div>
   );
 }

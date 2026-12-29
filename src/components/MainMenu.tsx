@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { audioService } from '../services/audioService';
 import { ScreenId } from '../types/game';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface MainMenuProps {
   onNavigate: (screen: ScreenId) => void;
@@ -208,13 +209,16 @@ export function MainMenu({ onNavigate }: MainMenuProps) {
           </span>
         </div>
 
-        <button
-          onClick={() => handleSelect('quick_versus_setup')}
-          className="group inline-flex items-center gap-2 px-5 py-2 rounded-md bg-gradient-to-r from-red-700 via-red-600 to-red-700 hover:from-red-600 hover:via-red-500 hover:to-red-600 border border-red-300/45 text-xs font-bold tracking-[0.16em] uppercase text-white shadow-[0_0_24px_rgba(220,38,38,0.28)] transition-all cursor-pointer active:scale-[0.98] whitespace-nowrap shrink-0"
-        >
-          <Zap className="w-3.5 h-3.5 fill-current" />
-          Quick Versus
-        </button>
+        <div className="flex items-center gap-2.5 shrink-0">
+          <PWAInstallButton />
+          <button
+            onClick={() => handleSelect('quick_versus_setup')}
+            className="group inline-flex items-center gap-2 px-5 py-2 rounded-md bg-gradient-to-r from-red-700 via-red-600 to-red-700 hover:from-red-600 hover:via-red-500 hover:to-red-600 border border-red-300/45 text-xs font-bold tracking-[0.16em] uppercase text-white shadow-[0_0_24px_rgba(220,38,38,0.28)] transition-all cursor-pointer active:scale-[0.98] whitespace-nowrap shrink-0"
+          >
+            <Zap className="w-3.5 h-3.5 fill-current" />
+            Quick Versus
+          </button>
+        </div>
       </header>
 
       {/* Center Monumental Title + Clean 2×4 Mode Console */}
